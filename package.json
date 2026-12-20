@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"@fontsource-variable/bricolage-grotesque":"^5","@fontsource-variable/caveat":"^5.3.1","@fontsource-variable/plus-jakarta-sans":"^5","gsap":"^3.15.1","lucide-react":"^0.552.0","react":"^19","react-dom":"^19","vite":"^7"}}

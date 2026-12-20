@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>KriPing — Poster</title>
+<style>
+@font-face{font-family:'Bricolage';src:url('node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'Jakarta';src:url('node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:block}
+:root{
+  --ink:#113d2e; --ink2:#386827; --paper:#fdf6e8; --banana:#ffcf35;
+  --clay:#b6345b; --sage:#e4efdf; --manis:#f4e8cc; --rule:#113d2e2e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#cbbf9d;display:grid;place-items:start;padding:0}
+#poster{
+  width:1400px;height:2000px;background:var(--paper);color:var(--ink);
+  padding:84px 84px 72px;position:relative;overflow:hidden;
+  font-family:'Jakarta',system-ui,sans-serif;
+  display:flex;flex-direction:column;
+}
+#poster::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 78% 8%,#ffcf3520,transparent 42%),
+             radial-gradient(circle at 6% 96%,#113d2e0e,transparent 40%);
+}
+#poster::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
+  background-image:repeating-linear-gradient(0deg,#113d2e 0 1px,transparent 1px 4px);
+}
+.rail{position:absolute;left:0;top:0;bottom:0;width:84px;border-right:1px solid var(--rule)}
+.tick{position:absolute;left:0;height:1px;background:var(--rule);width:26px}
+.tick.long{width:44px;background:#113d2e55}
+
+/* header */
+.ledger{display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:20px;border-bottom:2px solid var(--ink);position:relative;z-index:2}
+.kicker{font-weight:700;font-size:19px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink2)}
+.meta{font-weight:600;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);opacity:.75}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center;
+  padding:56px 0 46px;position:relative;z-index:2}
+h1{font-family:'Bricolage',sans-serif;font-weight:800;font-size:196px;line-height:.82;
+  letter-spacing:-.055em;color:var(--ink)}
+h1 .dot{color:var(--banana)}
+.sub{font-family:'Bricolage',sans-serif;font-weight:600;font-size:40px;line-height:1.14;
+  letter-spacing:-.02em;margin-top:26px;color:var(--ink)}
+.sub em{font-family:Georgia,serif;color:var(--clay);font-style:italic;font-weight:400}
+.sub .hl{color:var(--clay)}
+.tag{margin-top:26px;font-size:20px;line-height:1.6;color:#3a5c48;max-width:52ch}
+.chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.chip{background:var(--sage);color:#2f5a1d;font-weight:800;font-size:17px;
+  padding:11px 20px;border-radius:999px;letter-spacing:.02em}
+.chip.y{background:var(--banana);color:#5b3c05}
+
+/* motif */
+.disc{width:360px;height:360px;border-radius:50%;background:var(--banana);position:relative;
+  box-shadow:inset 0 0 0 14px #ffffff5c;overflow:hidden}
+.disc .ring{position:absolute;inset:26px;border-radius:50%;border:2px dashed #113d2e33}
+.crumb{position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff0b8,#f6c437 46%,#c9861c 100%);
+  box-shadow:0 6px 12px #a870002e}
+.crumb.g{background:radial-gradient(circle at 34% 30%,#cdeba6,#7ab63b 48%,#3f7a1c 100%)}
+.crumb.c{background:radial-gradient(circle at 34% 30%,#ffffff,#f3d9a0 46%,#c39a54 100%)}
+
+/* section frame */
+.block{position:relative;z-index:2;border-top:1px solid var(--rule);padding:34px 0;display:grid;
+  grid-template-columns:200px 1fr;gap:44px}
+.block:first-of-type{border-top:none}
+.rail-label{display:flex;flex-direction:column;gap:10px}
+.num{font-family:'Bricolage',sans-serif;font-weight:800;font-size:36px;letter-spacing:-.02em;color:var(--ink);
+  display:flex;align-items:center;gap:12px}
+.num::after{content:"";height:3px;flex:1;max-width:64px;background:var(--banana);border-radius:3px}
+.rail-label h2{font-family:'Bricolage',sans-serif;font-weight:800;font-size:31px;line-height:1;
+  letter-spacing:-.03em;color:var(--ink)}
+.rail-label p{font-size:15px;line-height:1.5;color:#5c7365;font-weight:600}
+
+p.body{font-size:22px;line-height:1.62;color:#2c4a39;max-width:78ch}
+p.body b{font-weight:800;color:var(--ink)}
+
+/* concept pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}
+.pillar{background:var(--manis);border-radius:18px;padding:22px 22px 24px;position:relative}
+.pillar:nth-child(2){background:var(--sage)}
+.pillar:nth-child(3){background:#fff4d2}
+.pillar b{display:block;font-family:'Bricolage',sans-serif;font-weight:800;font-size:21px;
+  letter-spacing:-.02em;margin-bottom:8px}
+.pillar span{font-size:16px;line-height:1.55;color:#41604e;display:block}
+
+/* feature grid */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;margin-top:4px}
+.feat{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.feat i{font-style:normal;font-family:'Bricolage',sans-serif;font-weight:800;font-size:20px;color:var(--ink2)}
+.feat b{font-weight:800;font-size:20px;letter-spacing:-.01em;display:block}
+.feat span{font-size:15.5px;line-height:1.5;color:#5c7365}
+
+/* advantages */
+.adv{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 34px;margin-top:4px}
+.a{border-left:3px solid var(--banana);padding-left:16px}
+.a b{display:block;font-family:'Bricolage',sans-serif;font-weight:800;font-size:20px;
+  letter-spacing:-.02em;margin-bottom:7px}
+.a span{font-size:15.5px;line-height:1.52;color:#4d6a58}
+
+/* closing band */
+.closing{margin-top:34px;background:var(--banana);border-radius:26px;padding:38px 46px;
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;position:relative;z-index:2;
+  box-shadow:inset 0 0 0 3px #ffffff55}
+.closing p{font-family:'Bricolage',sans-serif;font-weight:800;font-size:46px;line-height:1.02;
+  letter-spacing:-.035em;color:var(--ink)}
+.closing span{font-size:17px;line-height:1.5;color:#5b3c05;font-weight:700;max-width:34ch;text-align:right}
+
+/* footer */
+.foot{margin-top:auto;border-top:2px solid var(--ink);padding-top:22px;display:flex;
+  justify-content:space-between;align-items:center;font-size:16px;color:var(--ink2);
+  letter-spacing:.1em;text-transform:uppercase;font-weight:700;position:relative;z-index:2}
+.foot .brand{font-family:'Bricolage',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em;
+  text-transform:none;color:var(--ink);display:flex;align-items:center;gap:12px}
+.foot .brand .pip{width:16px;height:16px;border-radius:50%;background:var(--banana);box-shadow:0 0 0 3px #113d2e18}
+.foot span{white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="poster">
+  <div class="rail" id="rail"></div>
+
+  <div class="ledger">
+    <span class="kicker">Landing Page — Studi Kasus</span>
+    <span class="meta">KriPing · Edisi 2026 · 16 Rasa</span>
+  </div>
+
+  <section class="hero">
+    <div>
+      <h1>KriPing<span class="dot">.</span></h1>
+      <div class="sub">Keripik pisang<br><span class="hl">cemilan</span> <em>waktu santai</em></div>
+      <p class="tag">Toko keripik pisang satu halaman dengan katalog 16 rasa, keranjang, dan pemesanan lewat WhatsApp. Tanpa backend, tanpa pindah halaman — dari memilih rasa sampai pesanan terkirim dalam satu alur yang tenang.</p>
+      <div class="chips">
+        <span class="chip">16 RASA</span>
+        <span class="chip">100 G</span>
+        <span class="chip y">PESAN VIA WHATSAPP</span>
+        <span class="chip">VITE + REACT 19</span>
+      </div>
+    </div>
+    <div class="disc">
+      <div class="ring"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="rail-label">
+      <span class="num">01</span>
+      <h2>Konsep</h2>
+      <p>Satu halaman, satu cerita.</p>
+    </div>
+    <div>
+      <p class="body"><b>Keripik pisang yang enak selalu punya tempat di tengah cerita.</b> Satu halaman, hangat dan lokal — dari memilih rasa sampai pesan terkirim, semuanya dalam satu gulir.</p>
+      <div class="pillars">
+        <div class="pillar"><b>Hangat &amp; Lokal</b><span>Terasa seperti tetangga yang menjual dari rumah.</span></div>
+        <div class="pillar"><b>Satu Gulir</b><span>Dari cerita ke keranjang, tanpa kehilangan arah.</span></div>
+        <div class="pillar"><b>Fokus Rasa</b><span>Tiap rasa punya foto, deskripsi, dan harga.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="rail-label">
+      <span class="num">02</span>
+      <h2>Fitur</h2>
+      <p>Delapan catatan yang diamati.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><i>01</i><div><b>Katalog 16 Rasa</b><span>Manis &amp; Cokelat, Gurih &amp; Pedas.</span></div></div>
+      <div class="feat"><i>02</i><div><b>Keranjang In-Page</b><span>Dialog bawaan browser.</span></div></div>
+      <div class="feat"><i>03</i><div><b>Kontrol Jumlah +/−</b><span>Subtotal terhitung otomatis.</span></div></div>
+      <div class="feat"><i>04</i><div><b>Checkout WhatsApp</b><span>Pesanan siap kirim sekali klik.</span></div></div>
+      <div class="feat"><i>05</i><div><b>Rating &amp; Ulasan</b><span>Rata-rata bintang dan ulasan.</span></div></div>
+      <div class="feat"><i>06</i><div><b>FAQ Aksesibel</b><span>Buka-tutup tanpa JavaScript.</span></div></div>
+      <div class="feat"><i>07</i><div><b>Animasi GSAP</b><span>Parallax dan reveal yang halus.</span></div></div>
+      <div class="feat"><i>08</i><div><b>Galeri Otomatis</b><span>Foto tiap rasa dibuat dari namanya.</span></div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="rail-label">
+      <span class="num">03</span>
+      <h2>Keunggulan</h2>
+      <p>Kenapa ini bekerja.</p>
+    </div>
+    <div class="adv">
+      <div class="a"><b>Tanpa Backend</b><span>Cukup WhatsApp untuk konfirmasi.</span></div>
+      <div class="a"><b>Aksesibel</b><span>aria dan hormat pada reduced-motion.</span></div>
+      <div class="a"><b>Ringan</b><span>352 kB JS, 120 kB saat gzip.</span></div>
+      <div class="a"><b>Animasi Bersih</b><span>Dibersihkan saat komponen dilepas.</span></div>
+      <div class="a"><b>Mudah Dirawat</b><span>Tambah rasa cukup satu baris.</span></div>
+      <div class="a"><b>Jujur pada Data</b><span>Ulasan contoh diberi label.</span></div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <p>Satu halaman. Enam belas rasa. Satu pesan.</p>
+    <span>Dari memilih rasa sampai pesanan terkirim — tanpa satu pun pindah halaman.</span>
+  </div>
+
+  <div class="foot">
+    <span class="brand"><span class="pip"></span>KriPing</span>
+    <span>Vite · React 19 · GSAP · Lucide</span>
+    <span>Keripik Pisang — 16 Rasa</span>
+  </div>
+</div>
+<script>
+const rail=document.getElementById('rail')
+for(let y=0;y<=2000;y+=25){
+  const t=document.createElement('div')
+  t.className='tick'+(y%100===0?' long':'')
+  t.style.top=y+'px'; if(y%100===0)t.style.left='0'
+  rail.appendChild(t)
+}
+const disc=document.querySelector('.disc'), pts=[[30,34,44,'c'],[58,22,34,''],[46,60,52,''],[72,52,30,'g'],[26,66,28,''],[64,74,36,'c'],[40,20,22,'g'],[52,44,18,'c'],[84,40,20,'g'],[18,48,16,'c'],[70,16,16,''],[36,80,22,'c']]
+pts.forEach(([x,y,s,c])=>{const d=document.createElement('div');d.className='crumb '+c
+  d.style.cssText=`left:${x}%;top:${y}%;width:${s}px;height:${s*0.82}px;transform:translate(-50%,-50%) rotate(${x*3}deg)`
+  disc.appendChild(d)})
+</script>
+</body>
+</html>

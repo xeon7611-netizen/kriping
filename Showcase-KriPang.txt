@@ -1,0 +1,38 @@
+SHOWCASE KRIPING | 60 detik
+Dari 16 rasa sampai siap pesan
+Lokasi rekam: https://kripang-xeon7611.vercel.app
+
+00–05 | Pembuka
+Visual: Potong cepat antara Cokelat Lumer dan Balado, lalu tampilkan logo KriPing.
+Narasi: “Kalau harus pilih satu, kamu tim Cokelat Lumer atau Balado?”
+Teks: Tim manis atau pedas?
+
+05–14 | UMKM pilihan
+Visual: Tampilkan beranda desktop, lalu gulir ke Tentang KriPing. Sorot foto keripik.
+Narasi: “UMKM pilihan saya adalah KriPing. Mereka mengolah pisang kepok menjadi keripik renyah dengan enam belas pilihan rasa.”
+Teks: KriPing • Keripik pisang kepok
+
+14–25 | Katalog interaktif
+Visual: Klik Varian. Perlihatkan kartu di desktop, lalu potong ke kartu yang sama di HP. Geser ke rasa berikutnya dan berhenti pada Gula Kayu Manis.
+Narasi: “Di laptop, kita bisa membandingkan beberapa rasa sekaligus. Di HP, tinggal geser untuk melihat foto, deskripsi, dan harga tiap varian.”
+Teks: 16 rasa • Kemasan 100 g
+
+25–34 | Informasi produk
+Visual: Buka komposisi Gula Kayu Manis. Sorot gula merah dan bubuk kayu manis. Potong ke FAQ, lalu ulasan.
+Narasi: “Penasaran rasa manisnya dari mana? Buka komposisinya. Ada gula merah dan bubuk kayu manis. Kita juga bisa membaca pertanyaan umum dan ulasan.”
+Teks: Cek bahan sebelum memilih
+
+34–44 | Keranjang
+Visual: Mulai dengan keranjang kosong. Tambahkan Gula Kayu Manis dua kali. Buka keranjang dan tahan pada subtotal Rp34.000.
+Narasi: “Saya pilih dua bungkus Gula Kayu Manis. Harganya tujuh belas ribu per bungkus, dan subtotalnya langsung berubah jadi tiga puluh empat ribu rupiah.”
+Teks: 2 × Rp17.000 = Rp34.000
+
+44–55 | WhatsApp
+Visual: Klik Pesan lewat WhatsApp. Sorot draf pesanan tanpa mengirim. Sembunyikan percakapan pribadi dan notifikasi.
+Narasi: “Begitu WhatsApp terbuka, rasa, jumlah, dan subtotal sudah tertulis. Pembeli tinggal mengecek dan mengirim pesan. Penjual bisa langsung mengonfirmasi stok dan ongkir.”
+Teks: Rincian pesanan otomatis
+
+55–60 | Penutup
+Visual: Kembali ke dua rasa pembuka. Tampilkan logo dan alamat situs sampai akhir.
+Narasi: “Kalau kamu, rasa mana yang masuk keranjang?”
+Teks: Pilih rasa favoritmu di kripang-xeon7611.vercel.app
