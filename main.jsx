@@ -5,12 +5,10 @@ import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/plus-jakarta-sans'
 import './style.css'
 
-const groups=[['manis','Manis',[
- ['Original Manis','sugar crystals',15],['Karamel','amber caramel glaze',17],['Cokelat Bubuk','cocoa powder',17],['Cokelat Lumer','melted dark chocolate drizzle',19],['Susu Creamy','milk powder and white chocolate',17],['Matcha','green tea powder',19],['Kopi','espresso powder and coffee beans',17],['Gula Kayu Manis','cinnamon sugar, dark palm sugar chunks and cinnamon sticks',17]
-]],['gurih','Gurih',[
- ['Asin','sea salt flakes',15],['Bawang Putih','garlic flakes',16],['BBQ','smoky barbecue seasoning',17],['Keju','orange cheddar powder',18],['Rumput Laut','green nori flakes',18],['Smoked Beef','smoked beef seasoning',19]
-]],['pedas','Pedas',[
- ['Balado Pedas Manis','red chili sugar glaze',17],['Pedas Gurih','fiery chili flakes',17]
+const groups=[['gurih','Gurih',[
+ ['Asin Gurih','sea salt flakes',25,20],['Mentega','butter and milk powder',28,20]
+]],['manis','Manis',[
+ ['Karamel Tipis','thin amber caramel glaze',27,20]
 ]]]
 const photo=text=>'https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt='+encodeURIComponent('Commercial food photograph, crunchy golden round banana chips, '+text+', raking sunlight, crisp shadows, detailed texture, no watermark')+'&image_size=square_hd'
 const money=n=>'Rp'+(n*1000).toLocaleString('id-ID')
@@ -20,26 +18,14 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {ScrollToPlugin} from 'gsap/ScrollToPlugin'
 gsap.registerPlugin(ScrollTrigger,ScrollToPlugin)
 const menu=groups.flatMap(g=>g[2])
-const desc=['Manis ringan khas pisang.','Lapisan karamel yang legit.','Taburan kakao sedikit pahit.','Balutan cokelat lembut.','Manis susu yang ringan.','Wangi teh hijau khas matcha.','Aroma kopi panggang.','Gula merah dengan sentuhan kayu manis.','Garam tipis di tiap irisan.','Gurih bawang putih.','Bumbu panggang manis berasap.','Taburan keju gurih.','Serpihan nori yang ringan.','Bumbu sapi dengan aroma asap.','Cabai merah dengan sentuhan manis.','Pedas cabai yang lebih kuat.']
+const labelRasa=name=>name==='Asin Gurih'?'Original':name
+const desc=['Garam tipis di tiap irisan.','Gurih mentega yang lembut.','Lapisan karamel tipis yang legit.']
 const bahan=[
- ['Pisang kepok pilihan','Minyak kelapa','Gula pasir','Garam laut'],
- ['Pisang kepok pilihan','Minyak kelapa','Gula aren','Mentega','Krim'],
- ['Pisang kepok pilihan','Minyak kelapa','Bubuk kakao','Gula pasir'],
- ['Pisang kepok pilihan','Minyak kelapa','Dark chocolate','Susu kental manis'],
- ['Pisang kepok pilihan','Minyak kelapa','Susu bubuk full cream','White chocolate'],
- ['Pisang kepok pilihan','Minyak kelapa','Bubuk teh hijau','Gula pasir'],
- ['Pisang kepok pilihan','Minyak kelapa','Kopi robusta bubuk','Gula pasir'],
- ['Pisang kepok pilihan','Minyak kelapa','Gula merah','Bubuk kayu manis'],
- ['Pisang kepok pilihan','Minyak kelapa','Garam laut'],
- ['Pisang kepok pilihan','Minyak kelapa','Bawang putih','Garam'],
- ['Pisang kepok pilihan','Minyak kelapa','Bubuk paprika','Gula aren','Asap cair','Garam'],
- ['Pisang kepok pilihan','Minyak kelapa','Bubuk keju cheddar','Garam'],
- ['Pisang kepok pilihan','Minyak kelapa','Rumput laut nori','Garam'],
- ['Pisang kepok pilihan','Minyak kelapa','Bumbu sapi asap','Lada hitam','Garam'],
- ['Pisang kepok pilihan','Minyak kelapa','Cabai merah','Gula aren','Bawang merah','Garam'],
- ['Pisang kepok pilihan','Minyak kelapa','Cabai rawit','Bawang putih','Garam']
+ ['Pisang Raja Pilihan','Minyak Nabati','Garam'],
+ ['Pisang Raja Pilihan','Minyak Nabati','Mentega (atau Margarin)','Gula Pasir','Garam'],
+ ['Pisang Raja Pilihan','Minyak Nabati','Gula Pasir','Garam']
 ]
-const best=['Cokelat Lumer','Keju','Balado Pedas Manis']
+const best=['Asin Gurih']
 function Shop(){
  React.useLayoutEffect(()=>{
   const mm=gsap.matchMedia()
@@ -68,6 +54,7 @@ function Shop(){
     .fromTo(tray,{rotation:-25,xPercent:40,scale:.68},{rotation:0,xPercent:0,scale:1,duration:1.25,ease:'back.out(1.3)',immediateRender:false})
     .to(tray,{y:-24,rotation:6,duration:.7,ease:'sine.inOut'})
     .to(tray,{y:0,rotation:0,duration:.7,ease:'sine.inOut'})
+   if(!compact()) intro.to(tray,{y:-10,rotation:2.2,duration:2.2,ease:'sine.inOut',yoyo:true,repeat:-1})
    let ready=image.complete, visible=false, played=false
    const observer=new IntersectionObserver(entries=>{
     visible=entries[0].isIntersecting
@@ -105,19 +92,53 @@ function Shop(){
     image.removeEventListener('error',loaded)
    }
   })
+  mm.add('(min-width:861px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)',()=>{
+   gsap.from('#manis article',{y:44,opacity:0,scale:.92,duration:.55,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:'#manis',start:'clamp(top 80%)',once:true}})
+   gsap.utils.toArray('#faq details').forEach(el=>gsap.from(el,{x:34,opacity:0,duration:.45,ease:'power2.out',scrollTrigger:{trigger:el,start:'clamp(top 92%)',once:true}}))
+   const clean=[]
+   gsap.utils.toArray('#manis article').forEach(el=>{
+    const lift=gsap.quickTo(el,'y',{duration:.25,ease:'power2.out'})
+    const enter=()=>lift(-6),leave=()=>lift(0)
+    el.addEventListener('pointerenter',enter)
+    el.addEventListener('pointerleave',leave)
+    clean.push(()=>{el.removeEventListener('pointerenter',enter);el.removeEventListener('pointerleave',leave);gsap.killTweensOf(el)})
+   })
+   return ()=>clean.forEach(f=>f())
+  })
   return ()=>mm.revert()
  },[])
  const [expanded,setExpanded]=useState(false)
  const reviews=[
-  ['Dina','12 Des 2026',5,'Cokelat Lumer','Cokelatnya tebal tapi pisangnya masih kerasa. Enak sama kopi pahit.'],
-  ['Rizky','10 Des 2026',4,'Balado Pedas Manis','Renyah, bumbunya rata. Kalau buat saya kurang pedas sedikit.'],
-  ['Nadia','8 Des 2026',5,'Rumput Laut','Biasanya beli keju, coba yang ini malah jadi favorit baru.'],
-  ['Fajar','6 Des 2026',5,'Original Manis','Manisnya pas, irisan pisangnya tipis.'],
-  ['Ayu','2 Des 2026',5,'Keju','Anak-anak suka banget, satu bungkus langsung habis.'],
-  ['Contoh pembeli','1 Des 2026',4,'Karamel','Contoh ulasan untuk varian Karamel.']
+  ['Dina','12 Des 2026',5,'Asin Gurih','Renyah dan gurihnya pas, cocok buat teman nonton.'],
+  ['Rizky','10 Des 2026',4,'Karamel Tipis','Manisnya tipis, jadi tidak cepat enek.'],
+  ['Nadia','8 Des 2026',5,'Mentega','Wangi mentega, terasa lebih premium.'],
+  ['Fajar','6 Des 2026',5,'Asin Gurih','Irisannya tipis dan garamnya merata.'],
+  ['Ayu','2 Des 2026',5,'Mentega','Anak-anak suka banget, satu bungkus langsung habis.'],
+  ['Siti Aminah','1 Des 2026',5,'Karamel Tipis','Karamelnya pas banget, nggak terlalu manis. Anak-anak suka!']
  ]
- const average=reviews.reduce((sum,r)=>sum+r[2],0)/reviews.length
+ const [userReviews,setUserReviews]=useState([])
+ React.useEffect(()=>{
+  fetch('/api/reviews').then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d?.reviews))setUserReviews(d.reviews)}).catch(()=>{})
+ },[])
+ const allReviews=[...userReviews.map(u=>[u.name,u.date,u.score,u.flavor,u.text]),...reviews]
+ const average=allReviews.reduce((sum,r)=>sum+r[2],0)/allReviews.length
  const [cart,set]=useState({}),dialog=useRef(null)
+  const [alamat,setAlamat]=useState(()=>{try{return localStorage.getItem('kriping:alamat')||''}catch{return ''}})
+  React.useEffect(()=>{try{localStorage.setItem('kriping:alamat',alamat)}catch{}},[alamat])
+ const stockKey='kriping-stok'
+ const [stock,setStock]=useState(()=>{
+  const awal=Object.fromEntries(menu.map(([name,,,s])=>[name,s]))
+  try{return {...awal,...JSON.parse(localStorage.getItem(stockKey)||'{}')}}catch{return awal}
+ })
+ React.useEffect(()=>{try{localStorage.setItem(stockKey,JSON.stringify(stock))}catch{}},[stock])
+ React.useEffect(()=>{
+  let hidup=true
+  const sync=()=>fetch('/api/stock').then(r=>r.ok?r.json():null).then(d=>{if(hidup&&d?.stock)setStock(old=>({...old,...d.stock}))}).catch(()=>{})
+  sync()
+  const onVis=()=>{if(document.visibilityState==='visible')sync()}
+  document.addEventListener('visibilitychange',onVis)
+  return ()=>{hidup=false;document.removeEventListener('visibilitychange',onVis)}
+ },[])
  const [idx,setIdx]=useState(0)
  const [detail,setDetail]=useState(null)
  const detailRef=useRef(null)
@@ -188,26 +209,40 @@ function Shop(){
  const items=groups.flatMap(g=>g[2]).filter(([name])=>cart[name])
  const count=Object.values(cart).reduce((a,b)=>a+b,0)
  const total=items.reduce((sum,[name,,price])=>sum+cart[name]*price,0)
- const message=['Halo KriPing, saya mau pesan kemasan 100 g:',...items.map(([name])=>`${name} x ${cart[name]}`),`Subtotal ${money(total)}. Mohon konfirmasi stok dan ongkir.`].join('\n')
+ const message=['Halo kak, saya mau pesan kemasan 250 g:',...items.map(([name])=>`${labelRasa(name)} x ${cart[name]}`),`Subtotal ${money(total)}.`,alamat.trim()&&`Dikirim ke: ${alamat.trim()}`].filter(Boolean).join('\n')
  function controls(name){
-  const change=n=>set(old=>({...old,[name]:(old[name]||0)+n}))
-  return <div className="qty">{!!cart[name]&&<><button aria-label={'Kurangi '+name} onClick={()=>change(-1)}><Minus/></button>{cart[name]}</>}<button aria-label={'Tambah '+name} onClick={()=>change(1)}><Plus/></button></div>
+  const max=stock[name]??0
+  const change=n=>set(old=>{const q=(old[name]||0)+n;return {...old,[name]:Math.max(0,Math.min(max,q))}})
+  const label=labelRasa(name)
+  return <div className="qty">{!!cart[name]&&<><button aria-label={'Kurangi '+label} onClick={()=>change(-1)}><Minus/></button>{cart[name]}</>}<button aria-label={'Tambah '+label} disabled={(cart[name]||0)>=max} onClick={()=>change(1)}><Plus/></button></div>
+ }
+ function pesan(){
+  const order=Object.fromEntries(items.map(([name])=>[name,cart[name]]))
+  const next={...stock}
+  items.forEach(([name])=>next[name]=Math.max(0,(next[name]||0)-cart[name]))
+  setStock(next)
+  set({})
+  dialog.current?.close()
+  fetch('/api/stock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:order}),keepalive:true})
+   .then(r=>r.ok?r.json():null)
+   .then(d=>{if(d?.stock)setStock(d.stock)})
+   .catch(()=>{})
  }
  const shot=(name,flavor)=>photo('overhead closeup, small cream bowl of banana chips coated with '+flavor+', matching ingredients scattered around the bowl on '+(catOf(name)[0]==='manis'?'peach':'sage green')+' tabletop')
  const buka=(e,i)=>{if(geser.current||e.target.closest('button'))return;setDetail(i)}
  const links=[['','Beranda'],['tentang','Tentang'],['manis','Varian'],['faq','FAQ'],['testimoni','Ulasan']].map(([id,title])=><a key={id} href={'#'+id}>{title}</a>)
  return <><header><a href="#" className="brand"><Banana aria-hidden="true"/><span>KriPing</span></a><button aria-label={`Buka keranjang, ${count} produk`} onClick={()=>dialog.current.showModal()}><ShoppingCart aria-hidden="true"/>{count > 0 && <span aria-hidden="true">{count}</span>}</button></header>
- <main><div className="hero"><div><h1>Keripik pisang untuk <em>cemilan kapan saja</em></h1><p>Dari cokelat lumer sampai balado pedas manis. Pilih rasa favoritmu, nikmati sendiri atau saat santai.</p><div className="links"><a className="order" href="#manis" style={{background:'var(--ink)',color:'white',border:0}}>Lihat rasa <ArrowDown/></a><button className="replay" type="button">Ulangi animasi</button></div></div><div className="tray"><img alt="Keripik pisang dalam kemasan kuning KriPing" src={photo('playful floating bright yellow stand up pouch labeled KriPing in bold dark green typography, surrounded by flying banana chips, ripe bananas and large tropical leaves, sunny yellow studio backdrop')}/></div></div>
+ <main><div className="hero"><div><h1>Keripik pisang untuk <em>cemilan kapan saja</em></h1><p>Dari Original sampai Karamel Tipis. Pilih rasa favoritmu, nikmati sendiri atau saat santai.</p><div className="links"><a className="order" href="#manis" style={{background:'var(--ink)',color:'white',border:0}}>Lihat rasa <ArrowDown/></a><button className="replay" type="button">Ulangi animasi</button></div></div><div className="tray"><img alt="Kripik Pisang Raja kemasan 250 g dari KriPing" src="hero.jpg"/></div></div>
  <section className="story" id="tentang">
   <img loading="lazy" width="480" style={{width:'100%'}} alt="Keripik pisang dan pisang matang" src={photo('golden banana chips spilling from a bamboo basket beside ripe bananas, soft window light')}/>
-  <div><h2>Tentang KriPing</h2><p>KriPing lahir dari satu hal sederhana: keripik pisang yang enak selalu punya tempat di tengah cerita.</p><p>Setiap irisan dibuat renyah dan dipadukan dengan 16 pilihan rasa, mulai dari manisnya Cokelat Lumer hingga gurihnya Keju dan pedasnya Balado. Tinggal pilih favoritmu, lalu nikmati kapan pun kamu mau: sendiri, saat kerja, atau waktu santai.</p></div>
+  <div><h2>Tentang KriPing</h2><p>KriPing lahir dari satu hal sederhana: keripik pisang yang enak selalu punya tempat di tengah cerita.</p><p>Setiap irisan dibuat renyah dan dipadukan dengan 3 pilihan rasa: Original, Karamel Tipis, dan Mentega. Tinggal pilih favoritmu, lalu nikmati kapan pun kamu mau: sendiri, saat kerja, atau waktu santai.</p></div>
  </section>
  <section id="manis">
   <h2>Varian rasa</h2>
   <div className="carousel">
    <button className="nav" type="button" aria-label="Rasa sebelumnya" disabled={idx===0} onClick={()=>go(idx-1)}><ArrowLeft aria-hidden="true"/></button>
    <div className="track" ref={track} onScroll={onScroll} onPointerDown={dragStart} onPointerMove={dragMove} onPointerUp={dragEnd} onPointerCancel={dragEnd} role="list" aria-label="Pilih rasa KriPing">
-    {menu.map(([name,flavor,price],i)=><article key={name} className={best.includes(name)?'unggulan':''} role="listitem" aria-current={idx===i} tabIndex={0} title={'Lihat komposisi '+name} onClick={e=>buka(e,i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setDetail(i)}}}><img loading="lazy" alt={name} src={shot(name,flavor)}/><small>100G</small>{best.includes(name)&&<small className="best">Best seller</small>}<h3>{name}</h3><p>{desc[i]}</p><div className="row">{money(price)}{controls(name)}</div></article>)}
+    {menu.map(([name,flavor,price],i)=><article key={name} className={best.includes(name)?'unggulan':''} role="listitem" aria-current={idx===i} tabIndex={0} title={'Lihat komposisi '+labelRasa(name)} onClick={e=>buka(e,i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setDetail(i)}}}><img loading="lazy" alt={labelRasa(name)} src={shot(name,flavor)}/><small>250G</small>{best.includes(name)&&<small className="best">Best seller</small>}<h3>{labelRasa(name)}</h3><p>{desc[i]}</p><p className="stok">Stok: {stock[name]??0}</p><div className="row">{money(price)}{controls(name)}</div></article>)}
    </div>
    <button className="nav" type="button" aria-label="Rasa berikutnya" disabled={idx===menu.length-1} onClick={()=>go(idx+1)}><ArrowRight aria-hidden="true"/></button>
   </div>
@@ -215,21 +250,21 @@ function Shop(){
  <section id="faq" className="story"><img loading="lazy" alt="Keripik pisang dalam mangkuk di atas meja kayu" src={photo('in a ceramic bowl on a wooden table beside ripe bananas and a banana leaf, natural morning light, editorial still life')}/><div><h2>Sebelum pesan</h2><details><summary>Bisa beli satu bungkus?</summary><p>Bisa. Tekan tombol + pada rasa pilihanmu.</p></details><details><summary>Boleh campur manis dan gurih?</summary><p>Boleh, tambahkan rasa dari kedua kategori ke keranjang.</p></details><details><summary>Bagaimana dengan ongkir?</summary><p>Kirim alamat tujuan saat memesan lewat WhatsApp untuk konfirmasi ongkir dan stok.</p></details></div></section>
  <section id="testimoni"><div className="ratings">
   <h2>Rating dan ulasan</h2>
-  <b><span className="stars" aria-hidden="true">★</span> {average.toLocaleString('id-ID')}/5</b><small>{reviews.length} ulasan contoh</small>
-  <ul id="ulasan">{reviews.slice(0,expanded?reviews.length:4).map(([name,date,score,flavor,text])=>
-   <li key={name}><span className="avatar" aria-hidden="true">{name[0]}</span><div>
+  <b><span className="stars" aria-hidden="true">★</span> {average.toLocaleString('id-ID',{maximumFractionDigits:1})}/5</b>
+  <ul id="ulasan">{allReviews.slice(0,expanded?allReviews.length:4).map(([name,date,score,flavor,text],i)=>
+   <li key={name+i}><span className="avatar" aria-hidden="true">{name[0]}</span><div>
     <strong>{name}<small>{date}</small></strong>
     <span className="stars" role="img" aria-label={`${score} dari 5 bintang`}>{'★'.repeat(score)}<span>{'★'.repeat(5-score)}</span></span>
-    <p>{text}</p><small>Pesanan: {flavor}</small>
+    <p>{text}</p><small>Pesanan: {labelRasa(flavor)}</small>
    </div></li>)}</ul>
-  <button aria-expanded={expanded} aria-controls="ulasan" onClick={()=>setExpanded(!expanded)}>{expanded?'Tampilkan lebih sedikit':`Lihat semua ulasan (${reviews.length})`}</button>
+  <button aria-expanded={expanded} aria-controls="ulasan" onClick={()=>setExpanded(!expanded)}>{expanded?'Tampilkan lebih sedikit':`Lihat semua ulasan (${allReviews.length})`}</button>
  </div></section>
  </main>
  <footer id="kontak">
-  <div><a className="brand" href="#"><Banana aria-hidden="true"/>KriPing</a><p>Keripik pisang lokal dengan 16 pilihan rasa, dari Original Manis sampai Balado Pedas Manis.</p></div>
+  <div><a className="brand" href="#"><Banana aria-hidden="true"/>KriPing</a><p>Keripik pisang lokal dengan 3 pilihan rasa: Original, Karamel Tipis, dan Mentega.</p></div>
   <div><strong>Jelajahi KriPing</strong><div className="map">{links}</div></div>
-  <div><strong>Kontak dan pemesanan</strong><p>Pilih rasa, buka keranjang, lalu kirim pesanan lewat WhatsApp untuk konfirmasi stok dan ongkir.</p>{phone&&<a className="order" style={{background:'#ffcf35',color:'#3a2a18',border:0}} href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer">Kontak <ArrowDown aria-hidden="true"/></a>}</div>
+  <div><strong>Kontak</strong><p>Punya pertanyaan atau ingin memesan? Hubungi kami langsung melalui WhatsApp untuk respon cepat.</p>{phone&&<a className="order" style={{background:'#ffcf35',color:'#3a2a18',border:0}} href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer">Kontak <ArrowDown aria-hidden="true"/></a>}</div>
   <div className="row"><span>© {new Date().getFullYear()} KriPing</span></div>
- </footer><dialog ref={detailRef} className="detail" aria-label="Komposisi rasa" onClose={()=>setDetail(null)}>{detail!==null&&<><div className="row"><h3>{menu[detail][0]}</h3><button aria-label="Tutup" onClick={()=>detailRef.current.close()}><X/></button></div><img loading="lazy" alt={menu[detail][0]} src={shot(menu[detail][0],menu[detail][1])}/><p className="tag">{catOf(menu[detail][0])[1]} · kemasan 100 g</p><p>{desc[detail]}</p><strong>Komposisi</strong><ul className="bahan">{bahan[detail].map(b=><li key={b}>{b}</li>)}</ul><div className="row"><b>{money(menu[detail][2])}</b>{controls(menu[detail][0])}</div></>}</dialog><dialog ref={dialog} aria-label="Keranjang"><div className="row"><h3>Keranjang ({count})</h3><button aria-label="Tutup" onClick={()=>dialog.current.close()}><X/></button></div>{count?<>{items.map(([name,,price])=><div className="row" key={name}><div>{name}<br/>{money(price*cart[name])}</div>{controls(name)}</div>)}<h3>Subtotal {money(total)}</h3><p>Belum termasuk ongkir. {!phone&&'Pilih kontak penjual di WhatsApp.'}</p><a className="order" href={`https://wa.me/${phone}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">Pesan lewat WhatsApp</a></>:<p>Belum ada rasa yang dipilih.</p>}</dialog></>
+ </footer><dialog ref={detailRef} className="detail" aria-label="Komposisi rasa" onClose={()=>setDetail(null)}>{detail!==null&&<><div className="row"><h3>{labelRasa(menu[detail][0])}</h3><button aria-label="Tutup" onClick={()=>detailRef.current.close()}><X/></button></div><img loading="lazy" alt={labelRasa(menu[detail][0])} src={shot(menu[detail][0],menu[detail][1])}/><p className="tag">{catOf(menu[detail][0])[1]} · kemasan 250 g · Stok {stock[menu[detail][0]]??0}</p><p>{desc[detail]}</p><strong>Komposisi</strong><ul className="bahan">{bahan[detail].map(b=><li key={b}>{b}</li>)}</ul><div className="row"><b>{money(menu[detail][2])}</b>{controls(menu[detail][0])}</div></>}</dialog><dialog ref={dialog} aria-label="Keranjang"><div className="row"><h3>Keranjang ({count})</h3><button aria-label="Tutup" onClick={()=>dialog.current.close()}><X/></button></div>{count?<>{items.map(([name,,price])=><div className="row" key={name}><div>{labelRasa(name)}<br/>{money(price*cart[name])}</div>{controls(name)}</div>)}<h3>Subtotal {money(total)}</h3><p>Belum termasuk ongkir. {!phone&&'Pilih kontak penjual di WhatsApp.'}</p><label className="alamat">Dikirim ke<input value={alamat} onChange={e=>setAlamat(e.target.value)} placeholder="Contoh: Jl. Melati No. 5, Pemalang" maxLength={150}/></label><a className="order" href={`https://wa.me/${phone}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" onClick={pesan}>Pesan lewat WhatsApp</a></>:<p>Belum ada rasa yang dipilih.</p>}</dialog></>
 }
 createRoot(document.getElementById('root')).render(<Shop/>)

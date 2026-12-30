@@ -102,3 +102,7 @@ details{border-bottom:1px solid #d9b87a;padding:16px 0}summary{font-weight:700;c
 .detail .bahan{margin:10px 0 22px;padding-left:20px;line-height:1.8;max-width:44ch}
 .detail .bahan li::marker{color:var(--ink)}
 .detail .row{border-bottom:none;padding:0}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.stok{margin:0 0 14px;font-size:13px;font-weight:700;color:#8a6a3c}
+
+dialog .alamat{display:grid;gap:6px;font-size:14px;font-weight:700;margin:0 0 14px}dialog .alamat input{width:100%;padding:12px 14px;border:1px solid #d9c9a3;border-radius:12px;background:#fff;color:inherit;font:inherit;font-weight:500}

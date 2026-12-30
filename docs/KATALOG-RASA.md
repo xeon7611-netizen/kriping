@@ -1,6 +1,6 @@
 # Katalog Rasa KriPing
 
-16 rasa, dibagi dua kategori. Semua dijual dalam kemasan **100 gram**.
+16 rasa, dibagi dua kategori. Semua dijual dalam kemasan **250 gram**.
 
 Harga bersumber dari array `groups` di [main.jsx](../main.jsx) dan ditampilkan sebagai `Rp<harga>000`.
 

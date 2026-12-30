@@ -15,7 +15,7 @@ Teks: KriPing • Keripik pisang kepok
 14–25 | Katalog interaktif
 Visual: Klik Varian. Perlihatkan kartu di desktop, lalu potong ke kartu yang sama di HP. Geser ke rasa berikutnya dan berhenti pada Gula Kayu Manis.
 Narasi: “Di laptop, kita bisa membandingkan beberapa rasa sekaligus. Di HP, tinggal geser untuk melihat foto, deskripsi, dan harga tiap varian.”
-Teks: 16 rasa • Kemasan 100 g
+Teks: 16 rasa • Kemasan 250 g
 
 25–34 | Informasi produk
 Visual: Buka komposisi Gula Kayu Manis. Sorot gula merah dan bubuk kayu manis. Potong ke FAQ, lalu ulasan.
